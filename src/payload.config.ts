@@ -90,6 +90,12 @@ export default buildConfig({
       ],
     },
   },
+  auth: {
+    // Cloudflare Workers rejects more than 100,000 PBKDF2 iterations (Payload's default is
+    // 600,000), so new passwords and resets would fail in production. Older hashes are
+    // rehashed with this count on the next login.
+    passwordHashIterations: 100000,
+  },
   // This config helps us configure global or default features that the other editors can inherit
   editor: lexicalEditor({
     features: () => {
