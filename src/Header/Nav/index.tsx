@@ -27,7 +27,11 @@ export const HeaderNav: React.FC<{ header: HeaderType }> = ({ header }) => {
             {...link}
             ariaCurrent={isActive ? 'page' : undefined}
             appearance={isActive ? 'default' : 'outline'}
-            className=""
+            className={
+              isActive
+                ? 'dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:hover:text-neutral-950'
+                : ''
+            }
           />
         )
       })}

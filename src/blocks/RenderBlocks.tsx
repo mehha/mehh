@@ -38,7 +38,7 @@ export const RenderBlocks: React.FC<{
 
             if (Block) {
               return (
-                <div className={`row ${blockType == 'formBlock' ? 'rounded-3xl bg-black pt-20' : ''}`} key={index} data-theme={`${blockType == 'formBlock' ? 'dark' : 'light'}`}>
+                <div className={`row ${blockType == 'formBlock' ? 'rounded-3xl bg-black pt-20 [html[data-theme=dark]_&]:bg-card' : ''}`} key={index} data-theme={blockType == 'formBlock' ? 'dark' : undefined}>
                   <Block {...block} />
                 </div>
               )

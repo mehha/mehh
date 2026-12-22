@@ -33,7 +33,7 @@ export const CardModule: React.FC<{
   return (
     <article
       className={cn(
-        'relative flex w-full flex-col rounded-3xl bg-neutral-50/20 p-6 ring-1 ring-neutral-950/10 transition hover:bg-neutral-50 sm:p-8',
+        'relative flex w-full flex-col rounded-3xl bg-neutral-50/20 p-6 ring-1 ring-neutral-950/10 transition hover:bg-neutral-50 sm:p-8 dark:bg-transparent dark:ring-white/10 dark:hover:bg-card',
         className,
       )}
       ref={card.ref}
@@ -43,7 +43,7 @@ export const CardModule: React.FC<{
         {metaImageDoc && (
           <div className="h-[48px] w-auto relative">
             <Image
-              className="object-contain object-left"
+              className="object-contain object-left dark:brightness-0 dark:invert"
               src={metaImageDoc.url || ''}
               alt={metaImageDoc.alt || ''}
               fill
@@ -53,8 +53,8 @@ export const CardModule: React.FC<{
         )}
       </div>
       <div className=" mt-8 flex flex-wrap gap-x-2 text-sm">
-        {year && <time className="font-semibold text-neutral-600">{year}</time>}
-        {service && <><span className="" aria-hidden="true">/</span><span className="text-neutral-600">{service}</span></>}
+        {year && <time className="font-semibold text-neutral-600 dark:text-neutral-400">{year}</time>}
+        {service && <><span className="" aria-hidden="true">/</span><span className="text-neutral-600 dark:text-neutral-400">{service}</span></>}
       </div>
       <div className="mt-auto">
         {titleToUse && (
@@ -68,7 +68,7 @@ export const CardModule: React.FC<{
             {/*{intro && <RichText className="mt-4 text-neutral-600" content={intro} enableGutter={false}/>}*/}
           </div>
         )}
-        {description && <div className="mt-4 text-neutral-600">{description && <p>{sanitizedDescription}</p>}</div>}
+        {description && <div className="mt-4 text-neutral-600 dark:text-neutral-400">{description && <p>{sanitizedDescription}</p>}</div>}
       </div>
     </article>
   )

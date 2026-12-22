@@ -49,6 +49,20 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
 
     document.documentElement.setAttribute('data-theme', themeToSet)
     setThemeState(themeToSet)
+
+    // Follow OS theme changes while the visitor hasn't picked a theme themselves.
+    const mql = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = (event: MediaQueryListEvent) => {
+      if (themeIsValid(window.localStorage.getItem(themeLocalStorageKey))) return
+
+      const osTheme: Theme = event.matches ? 'dark' : 'light'
+      document.documentElement.setAttribute('data-theme', osTheme)
+      setThemeState(osTheme)
+    }
+
+    mql.addEventListener('change', onChange)
+
+    return () => mql.removeEventListener('change', onChange)
   }, [])
 
   return <ThemeContext.Provider value={{ setTheme, theme }}>{children}</ThemeContext.Provider>

@@ -128,18 +128,18 @@ export default async function Post({ params: paramsPromise }: Args) {
       <PostHero post={post} />
 
       <div className="gap-4 pt-8">
-        <div className="mt-24 border-t border-neutral-200 bg-white/50 sm:mt-32 lg:mt-40">
+        <div className="mt-24 border-t border-neutral-200 bg-white/50 sm:mt-32 lg:mt-40 dark:border-neutral-800 dark:bg-transparent">
           <div className="mx-auto max-w-2xl lg:max-w-none">
             <div className="mx-auto max-w-5xl">
-              <dl className="grid grid-cols-1 text-sm text-neutral-950 sm:grid-cols-4">
+              <dl className="grid grid-cols-1 text-sm text-neutral-950 sm:grid-cols-4 dark:text-white">
                 {post.client && (
-                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0 dark:border-neutral-800">
                     <dt className="font-semibold">Klient</dt>
                     <dd>{post.client}</dd>
                   </div>
                 )}
                 {post.year && (
-                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0 dark:border-neutral-800">
                     <dt className="font-semibold">Aasta</dt>
                     <dd>
                       <time>{post.year}</time>
@@ -147,13 +147,13 @@ export default async function Post({ params: paramsPromise }: Args) {
                   </div>
                 )}
                 {post.service && (
-                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0 dark:border-neutral-800">
                     <dt className="font-semibold">Teenus</dt>
                     <dd>{post.service}</dd>
                   </div>
                 )}
                 {post?.homepage && (
-                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                  <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0 dark:border-neutral-800">
                     <dt className="font-semibold">Koduleht</dt>
                     <dd>
                       <Link href={post?.homepage} className="underline" target="_blank">
@@ -167,7 +167,7 @@ export default async function Post({ params: paramsPromise }: Args) {
           </div>
         </div>
 
-        <div className="border-y border-neutral-200 bg-neutral-100 py-16">
+        <div className="border-y border-neutral-200 bg-neutral-100 py-16 dark:border-neutral-800 dark:bg-card">
           <div className="container">
             <div className="mb-6 mx-auto">
               {post?.media && typeof post?.media !== 'string' && (

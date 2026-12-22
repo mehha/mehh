@@ -15,6 +15,8 @@ import { COOKIE_CONSENT_STORAGE_KEY } from '@/utilities/cookieConsent'
 import { getCanonicalURL, getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { NavigationSectionProvider } from '@/providers/NavigationSection'
+import { ThemeProvider } from '@/providers/Theme'
+import { defaultTheme, themeLocalStorageKey } from '@/providers/Theme/shared'
 import { draftMode } from 'next/headers'
 
 import './globals.css'
@@ -53,14 +55,27 @@ try {
 } catch {}
 `
 
+// Applies the stored theme, or else the OS preference, before first paint so prerendered pages
+// don't flash the wrong theme.
+const themeScript = `
+try {
+  var theme = window.localStorage.getItem('${themeLocalStorageKey}');
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '${defaultTheme}';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+} catch {}
+`
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
 
   const organizationURL = getCanonicalURL('/')
 
   return (
-    <html className={monaSans.className} lang="et" suppressHydrationWarning data-theme="light">
+    <html className={monaSans.className} lang="et" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} id="theme-init" />
         <script
           dangerouslySetInnerHTML={{ __html: googleConsentModeScript }}
           id="google-consent-mode-default"
@@ -98,34 +113,36 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body>
-        <NavigationSectionProvider>
-          <a
-            className="fixed left-4 top-4 z-50 -translate-y-24 rounded-md bg-neutral-950 px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0"
-            href="#main-content"
-          >
-            Liigu põhisisu juurde
-          </a>
-          <AdminBar
-            adminBarProps={{
-              preview: isEnabled,
-            }}
-          />
-          {isEnabled && <LivePreviewListener />}
+        <ThemeProvider>
+          <NavigationSectionProvider>
+            <a
+              className="fixed left-4 top-4 z-50 -translate-y-24 rounded-md bg-neutral-950 px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0 dark:bg-white dark:text-neutral-950"
+              href="#main-content"
+            >
+              Liigu põhisisu juurde
+            </a>
+            <AdminBar
+              adminBarProps={{
+                preview: isEnabled,
+              }}
+            />
+            {isEnabled && <LivePreviewListener />}
 
-          <Header />
+            <Header />
 
-          <GridPattern
-            className="absolute inset-x-0 -top-14 -z-10 h-[1000px] w-full fill-neutral-50 stroke-neutral-950/5 [mask-image:linear-gradient(to_bottom_left,white_40%,transparent_50%)]"
-            yOffset={-96}
-            interactive
-          />
+            <GridPattern
+              className="absolute inset-x-0 -top-14 -z-10 h-[1000px] w-full fill-neutral-50 stroke-neutral-950/5 [mask-image:linear-gradient(to_bottom_left,white_40%,transparent_50%)] dark:stroke-white/5"
+              yOffset={-96}
+              interactive
+            />
 
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-        </NavigationSectionProvider>
-        <CookieConsent />
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+          </NavigationSectionProvider>
+          <CookieConsent />
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -38,13 +38,13 @@ export function StylizedImage({
             <foreignObject width={width} height={height}>
               <Image
                 alt=""
-                className="w-full bg-neutral-100 object-cover"
+                className="w-full bg-neutral-100 object-cover dark:bg-neutral-900"
                 style={{ aspectRatio: `${width} / ${height}` }}
                 {...props}
               />
             </foreignObject>
           </g>
-          <use href={`#${id}-shape`} strokeWidth="2" className="stroke-neutral-950/10" />
+          <use href={`#${id}-shape`} strokeWidth="2" className="stroke-neutral-950/10 dark:stroke-white/10" />
         </g>
         <defs>
           <clipPath id={`${id}-clip`}>
