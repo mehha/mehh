@@ -8,6 +8,7 @@ import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { GridPattern } from '@/components/StudioComponents/GridPattern'
+import { InlineScript } from '@/components/InlineScript'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { StructuredData } from '@/components/StructuredData'
 import { CookieConsent } from '@/components/CookieConsent'
@@ -75,15 +76,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html className={monaSans.className} lang="et" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} id="theme-init" />
-        <script
-          dangerouslySetInnerHTML={{ __html: googleConsentModeScript }}
-          id="google-consent-mode-default"
-        />
-        <script
-          dangerouslySetInnerHTML={{ __html: cookieConsentStateScript }}
-          id="cookie-consent-state"
-        />
+        <InlineScript id="theme-init" script={themeScript} />
+        <InlineScript id="google-consent-mode-default" script={googleConsentModeScript} />
+        <InlineScript id="cookie-consent-state" script={cookieConsentStateScript} />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
         <StructuredData
